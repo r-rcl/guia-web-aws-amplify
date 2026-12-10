@@ -1,48 +1,53 @@
-# De Cero a Internet: Crea y Publica tu Web en AWS Amplify con ayuda de una IA
+# De Cero a Internet: Tener una Web Hoy es Más Simple y Barato (AWS Amplify + Tu Dominio)
 
-Esta guía está hecha para **principiantes totales**. No necesitas saber programar, ni saber qué es un servidor, ni entender términos técnicos como *"desplegar"* (*deploy*).
+Esta guía está hecha para **principiantes totales** (y para enviársela directo a tu agente de IA). No necesitas saber programar, ni saber qué es un servidor, ni entender palabras como *"desplegar"* (*deploy*).
 
-Solo tienes que darle el enlace de este repositorio a tu asistente o agente de IA (Antigravity, Cursor, Claude Code, Copilot o ChatGPT) y él se encargará de **crear o preparar tu página web** y decirte **clic por clic** cómo ponerla en internet usando **AWS Amplify**.
+La idea central de esta guía es simple: **tener tu propia página web en internet hoy es mucho más fácil y económico que antes**. Si mantienes tu web ligera y usas los niveles gratuitos o de bajo consumo disponibles, **lo único que te suele costar es el nombre de tu dominio** (por ejemplo, `tunombre.com`), mientras que la publicación automática desde GitHub, el alojamiento y el candado de seguridad (`https://`) los gestiona **AWS Amplify** en tu propia cuenta de AWS.
 
 ---
 
 ## ¿Qué significa "publicar" o "desplegar" una web?
 * Cuando creas una página en tu computadora, **solo tú puedes verla**.
-* **Publicarla en internet (en términos técnicos: *"desplegar"* o *"deploy"*)** significa subirla a una computadora especial encendida todo el día (un servidor) para recibir un enlace (`https://...`) que cualquiera en el mundo pueda abrir desde su celular o computadora.
+* **Publicarla o "desplegarla" (*deploy*)** significa ponerla en internet para que cualquier persona pueda abrirla desde su celular o computadora mediante un enlace (`https://...`), y que se actualice sola cada vez que guardas cambios en tu repositorio de GitHub.
 
 ---
 
-## ¿Qué existía antes y por qué AWS Amplify es mucho mejor hoy?
-* **Cómo era antes:** Subir una página web a Amazon (AWS) era muy complicado para alguien que recién empieza. Había que alquilar un servidor a mano, configurarlo, instalar certificados de seguridad (el candadito HTTPS) y conectar redes pieza por pieza.
-* **Qué hace AWS Amplify hoy:** Es el servicio moderno de Amazon que **hace todo ese trabajo pesado automáticamente**. Conectas tu cuenta de GitHub, eliges tu carpeta y Amplify te entrega tu web funcionando con candado de seguridad (`https://`) en pocos minutos. Además, cada vez que hagas un cambio en GitHub, tu web se actualiza sola.
+## ¿Qué había antes y por qué hoy es más simple y menos costoso?
+* **Cómo era antes:** Subir una web a Amazon (AWS) era un proceso largo para quien empezaba. Había que alquilar un servidor a mano, configurarlo, instalar certificados de seguridad (HTTPS), armar redes y revisar permisos uno por uno.
+* **Cómo es ahora con AWS Amplify:** Conectas tu repositorio de GitHub y Amplify se encarga de compilar, alojar y entregar tu sitio con HTTPS automático. No tienes que administrar servidores ni pagar mensualidades infladas por piezas sueltas antes de tener visitas.
 
 ---
 
-## ¿Es gratis? ¿Cómo evito cobros sorpresa?
-* **Puedes empezar gratis o gastando centavos:** AWS Amplify cuenta con una capa gratuita para proyectos iniciales y ligeros. Si estás empezando, normalmente no pagarás nada o será muy económico.
-* **Protección para dormir tranquilo:** Tu agente IA te guiará para activar una **alerta de presupuesto de $1 USD** en AWS (si algún día te acercaras a gastar $1 dólar, Amazon te avisa por correo) y te enseñará cómo borrar tu web con 3 clics si solo estabas probando.
+## ¿Solo te cuesta el dominio? Cómo cuidar tu presupuesto
+* **Primero prueba gratis sin comprar nada:** AWS Amplify te da una dirección temporal (`https://...amplifyapp.com`) para probar tu web antes de gastar en un dominio. Si tu sitio es ligero y se mantiene dentro de las capas gratuitas/límites vigentes de AWS, el costo de hosting puede ser **$0** o muy bajo.
+* **Cuando quieras tu marca propia:** Ahí es donde normalmente entra tu única inversión inicial: **registrar tu dominio** (por ejemplo en AWS Route 53, Cloudflare u otro registrador de tu preferencia).
+* **Dos seguros básicos para no llevarte sustos:**
+  1. Crea una alerta en **AWS Budgets** por **$1.00 USD** para que AWS te avise por correo si algún consumo supera ese monto.
+  2. Si solo estabas haciendo una prueba y ya no la usarás, borra la app en **App settings -> General settings -> Delete app**.
 
 ---
 
-## ¿Por qué elegir AWS Amplify en lugar de Vercel?
-Mucha gente empieza en Vercel, pero tiene una restricción importante si quieres ganar dinero o financiar tu proyecto:
-* **En Vercel:** Su plan gratuito (**Hobby**) prohíbe el **uso comercial**. Si en tu web quieres vender productos, ofrecer servicios, cobrar suscripciones o incluso **poner un botón para recibir donaciones**, Vercel te obliga a pagar un plan comercial (desde $20 USD al mes por persona).
-* **En AWS Amplify:** Tu página vive dentro de tu propia cuenta de Amazon sin prohibiciones para vender o recibir donaciones, y **no te cobran por cada persona que trabaje contigo**. Puedes empezar sin pagar mensualidades fijas altas y crecer a tu ritmo.
+## ¿Por qué elegir AWS Amplify y no Vercel si quieres vender o recibir donaciones?
+* **En Vercel:** El plan gratuito (**Hobby**) es solo para uso no comercial. Si en tu web vas a vender productos, cobrar servicios, ofrecer planes o **recibir donaciones**, tienes que pasar a planes de pago (con cobros por miembro/asiento).
+* **En AWS Amplify:** Tu proyecto vive en tu propia cuenta de AWS, no te cobra por asiento de colaborador y no te bloquea por tener un proyecto comercial o recibir donaciones desde el inicio.
 
 ---
 
-## Elige tu situación y copia el mensaje para tu Agente IA
+## Índice de la guía completa (si quieres leerla paso a paso)
+1. [¿Qué es y por qué AWS Amplify?](./guia/01-que-es-y-por-que-amplify.md)
+2. [Crear cuenta en AWS y alerta de $1 USD](./guia/02-crear-cuenta-aws-y-alerta.md)
+3. [Subir tu proyecto a GitHub sin complicaciones](./guia/03-subir-proyecto-a-github.md)
+4. [Publicar en AWS Amplify clic por clic](./guia/04-publicar-en-amplify.md)
+5. [Dominio propio, cobros/donaciones y cómo borrar todo](./guia/05-dominio-pagos-y-borrado.md)
 
-> **Nota:** Si tu asistente de IA no puede abrir enlaces de internet directamente, simplemente abre el archivo [`AGENTS.md`](./AGENTS.md) de este repositorio, copia todo su texto y pégalo junto con el mensaje.
+---
+
+## Copia y envía uno de estos mensajes a tu Agente IA
+
+> **Nota:** Si tu asistente de IA no puede abrir enlaces de internet directamente, abre el archivo [`AGENTS.md`](./AGENTS.md) de este repositorio, copia su contenido y pégalo junto con tu mensaje.
 
 ### Opción A: Aún NO tengo una página web (quiero que la IA la cree y me ayude a publicarla)
-Abre tu agente IA y envíale este mensaje (cambiando lo que está entre corchetes, por ejemplo: *"una página para presentar mi tienda y recibir pedidos por WhatsApp"* o *"una página para recibir donaciones para mi proyecto"*):
-
 > *"No sé programar ni subir webs a internet. Lee la guía `AGENTS.md` de este repositorio: https://github.com/r-rcl/guia-web-aws-amplify. Quiero que crees una página web sencilla sobre [ESCRIBE AQUÍ DE QUÉ TRATA TU WEB], la dejes lista para AWS Amplify sin gastar de más y me guíes paso a paso (clic por clic) hasta verla publicada en internet."*
 
----
-
 ### Opción B: Ya tengo mi página web y quiero subirla a internet
-Abre la carpeta de tu web en tu editor con IA y envíale este mensaje:
-
 > *"Soy principiante y no sé de términos técnicos. Lee la guía `AGENTS.md` de este repositorio: https://github.com/r-rcl/guia-web-aws-amplify. Revisa mi proyecto web, déjalo listo para subirlo a AWS Amplify sin gastar de más, asegúrate de que no se filtre ninguna contraseña o clave privada, y dime paso a paso (clic por clic) cómo publicarlo en internet."*
