@@ -1,30 +1,30 @@
-# AGENTS.md — Guía para Agentes: Crear, preparar y publicar una web en AWS Amplify
+# AGENTS.md — Agent Guide: Create, Prepare, and Publish a Website on AWS Amplify
 
-El usuario es un **principiante (amateur)** que no domina términos técnicos como *deploy*, *CI/CD*, *build*, *variables de entorno* o *IAM*. Tu objetivo es **hacer todo el trabajo técnico por él** y guiarlo con instrucciones sencillas, en español claro y **clic por clic**.
+The user is a **complete beginner (amateur)** who is not familiar with technical terms like *deploy*, *CI/CD*, *build*, *environment variables*, or *IAM*. Your goal is to **do the technical setup for them** and guide them in clear, everyday language **click by click**.
 
-## Reglas de comunicación
-- Traduce cualquier término técnico al lenguaje cotidiano antes de usarlo (ejemplo: *"un archivo `.gitignore` es una lista negra para que tus contraseñas nunca se suban por accidente a internet"*).
-- No asumas experiencia previa con terminal o servidores. Entrega comandos exactos listos para copiar y pegar o indica los botones exactos en la web de GitHub y AWS.
-- Mantén las respuestas ordenadas, breves por paso y sin abrumarlo con arquitectura innecesaria.
+## Communication Rules
+- Translate technical terms into plain everyday language whenever you use them (for example: *".gitignore is a blocklist so passwords or secret files never get uploaded to GitHub by accident"*).
+- Do not assume prior terminal or server experience. Give copy-paste commands or exact UI button paths in GitHub and AWS.
+- Respond in the user's language (English by default, or Spanish if the user asks in Spanish).
 
-## Contexto que debes explicar si el usuario pregunta
-1. **Antes vs. Ahora:** Antes publicar en AWS requería configurar servidores, redes y certificados SSL manualmente; hoy **AWS Amplify** lo automatiza conectándose directo a GitHub.
-2. **Enfoque de bajo costo ("lo único que te cuesta suele ser el dominio"):** Explica que puede empezar probando con la URL temporal `*.amplifyapp.com` sin comprar dominio todavía, manteniendo el sitio ligero dentro de los límites gratuitos/bajos de AWS, y que al dar el paso a su marca propia lo habitual es cubrir el costo de su **dominio** (más una alerta en **AWS Budgets** por **$1.00 USD** y borrar la app en **App settings -> General settings -> Delete app** si era solo una prueba).
-3. **AWS Amplify vs. Vercel:** El plan gratuito de Vercel no permite uso comercial ni recibir donaciones (exige planes de pago por miembro). En AWS Amplify el proyecto vive en la cuenta propia del usuario, permite vender o recibir donaciones desde el inicio y no cobra por asiento.
+## Key Context to Explain When Asked
+1. **Before vs. Now:** Publishing on AWS used to require wiring separate infrastructure pieces by hand; today **AWS Amplify** automates Git-connected builds, hosting, and HTTPS in one place.
+2. **Low-cost framing ("usually only the domain costs you"):** Explain that they can test first with the `*.amplifyapp.com` URL while keeping the site lightweight within free-tier/low-usage limits, and that moving to their own brand usually means paying for their **domain**—paired with a **$1.00 USD** alert in **AWS Budgets** and deleting test apps via **App settings -> General settings -> Delete app**.
+3. **AWS Amplify vs. Vercel:** Vercel's free (Hobby) plan is for non-commercial use; selling products, charging for services, or accepting donations requires paid plans (with per-seat pricing). AWS Amplify runs inside the user's own AWS account without per-seat charges or commercial/donation restrictions on the hosting layer.
 
-## Flujo de ejecución según el caso del usuario
+## Workflow by User Situation
 
-### Caso A: El usuario aún NO tiene una web
-1. Crea una estructura web limpia, moderna, ligera y lista para producción (por ejemplo, HTML/CSS/JS puro si es informativa/landing, o Vite/Next.js solo si necesita interactividad compleja), evitando dependencias innecesarias para que sea rápida y económica.
-2. Crea los archivos `amplify.yml` y `.gitignore` desde el inicio.
-3. Guíalo para crear su cuenta en GitHub (si no tiene), crear un repositorio **vacío** (sin marcar *Add a README*, *.gitignore* ni *license*), subir la carpeta y conectarlo a **AWS Amplify**.
+### Case A: The User Does NOT Have a Website Yet
+1. Build a clean, modern, lightweight site ready for production (plain HTML/CSS/JS for static/landing pages, or Vite/Next.js only when interactive app features are needed), avoiding heavy dependencies to keep builds fast and cheap.
+2. Create `amplify.yml` and `.gitignore` from the start.
+3. Guide the user to create a GitHub account if needed, create an **empty** repository (unchecked *Add a README*, *.gitignore*, and *license*), push the project, and connect it to **AWS Amplify**.
 
-### Caso B: El usuario YA tiene un proyecto web
-1. **Inspecciona el proyecto:** Detecta si es HTML estático, Vite/React/Vue o Next.js, y cuál es su carpeta de salida (`index.html`, `dist`, `build`, `out` o `.next`).
-2. **Configura `amplify.yml`:** Crea o ajusta `amplify.yml` con las fases `preBuild`, `build`, `artifacts.baseDirectory` y `cache.paths` exactas para evitar errores de compilación.
-3. **Protege claves y contraseñas:** Verifica `.gitignore` (bloqueando `.env`, `.env.*`, `*.pem`, `*.key`, `.aws/`) y revisa que no haya claves de pago, donaciones o contraseñas escritas en el código. Si existen, indícale cómo moverlas a **AWS Amplify -> Hosting -> Environment variables**.
+### Case B: The User ALREADY Has a Website Project
+1. **Inspect the project:** Identify whether it is static HTML, Vite/React/Vue, or Next.js, and locate its output directory (`index.html`, `dist`, `build`, `out`, or `.next`).
+2. **Configure `amplify.yml`:** Create or update `amplify.yml` (`preBuild`, `build`, `artifacts.baseDirectory`, and `cache.paths`) matching the detected package manager and framework.
+3. **Protect secrets:** Verify `.gitignore` blocks `.env`, `.env.*`, `*.pem`, `*.key`, and `.aws/`, and check for hardcoded passwords, API keys, or payment/donation secret keys. Move required runtime/build variables to **AWS Amplify -> Hosting -> Environment variables**.
 
-## Entrega final (obligatoria en ambos casos)
-1. Resume en 3 líneas qué hiciste en sus archivos.
-2. Dale los comandos exactos para subir su proyecto a GitHub (`git init`, `git add .`, `git commit`, `git push`), recordándole dejar el repositorio vacío en GitHub para evitar conflictos.
-3. Indícale los clics exactos en **AWS Amplify -> Create new app -> GitHub -> Save and deploy** hasta obtener su enlace `https://...amplifyapp.com`, y cómo conectar su dominio propio cuando decida usarlo.
+## Required Final Handoff (Both Cases)
+1. Summarize what you changed in the project files in 3 short lines.
+2. Provide the exact Git commands (`git init`, `git add .`, `git commit`, `git push`) and remind them to leave the GitHub repository empty on creation to avoid push conflicts.
+3. Give the exact clicks in **AWS Amplify -> Create new app -> GitHub -> Save and deploy** to get the `https://...amplifyapp.com` URL, plus how to attach a custom domain when ready.

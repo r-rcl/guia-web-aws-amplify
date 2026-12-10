@@ -1,55 +1,57 @@
-# De Cero a Internet: Tener una Web Hoy es Más Simple y Barato (AWS Amplify + Tu Dominio)
+# Zero to Web: Launching a Website Today Is Simpler and Cheaper (AWS Amplify + Your Domain)
 
-Esta guía está pensada para **principiantes totales** y para enviársela directamente a tu agente de IA (Antigravity, Cursor, Claude Code, Copilot, ChatGPT, etc.). No necesitas saber programar, ni saber qué es un servidor, ni dominar jerga como *"desplegar"* (*deploy*), *build* o *CI/CD*.
+> **Language:** **English (Primary)** | [Español (Secundario)](./README.es.md)
 
-La idea central de este repositorio es directa: **publicar y mantener una página web en internet hoy es mucho más sencillo y económico que antes**. Si empiezas con una web ligera y aprovechas los límites gratuitos o de bajo consumo disponibles en AWS, **lo único que te suele costar al dar el paso a tu marca propia es tu dominio** (por ejemplo, `tuproyecto.com`), mientras que el alojamiento, el certificado de seguridad (`https://`) y las actualizaciones automáticas desde GitHub quedan resueltos en **AWS Amplify** dentro de tu propia cuenta de AWS.
+This guide is built for **complete beginners** and designed to be handed directly to your AI coding agent (such as Antigravity, Cursor, Claude Code, Copilot, or ChatGPT). You do not need to know how to program, understand server administration, or decode jargon like *"deploy"*, *"build"*, or *"CI/CD"*.
 
----
-
-## 1. ¿Qué significa "publicar" o "desplegar" una web?
-* **En tu computadora:** Cuando creas o editas una página en tu equipo, solo tú puedes verla en tu navegador.
-* **Publicarla o "desplegarla" (*deploy*):** Significa subir tu proyecto a una infraestructura conectada a internet para obtener un enlace (`https://...`) que cualquier persona pueda abrir desde su teléfono o computadora.
-* **Actualización automática:** Al conectar tu repositorio de GitHub con AWS Amplify, cada vez que guardes cambios y los subas a GitHub, Amplify compila y actualiza tu sitio sin que tengas que mover archivos a mano.
+The core message of this repository is straightforward: **putting a website online today is much simpler and more cost-effective than it used to be**. If you start lightweight and stay within available free tiers or low-usage limits, **the main thing that usually costs you money when building your own brand is your domain name** (for example, `yourproject.com`), while Git-connected builds, hosting, and automatic HTTPS run inside your own **AWS Amplify** account.
 
 ---
 
-## 2. Qué había antes y por qué hoy es más simple y menos costoso
-* **Cómo era antes:** Publicar una web en AWS requería armar piezas sueltas: levantar un servidor o configurar almacenamiento y distribución, ajustar permisos, instalar certificados SSL/TLS y mantener scripts de despliegue. Para alguien sin experiencia, un solo detalle mal configurado dejaba el sitio caído o difícil de actualizar.
-* **Cómo es ahora con AWS Amplify:** Reúne compilación desde Git, alojamiento, entrega global y `https://` automático dentro de una misma experiencia. Empiezas ligero sin pagar servidores pesados por adelantado y escalas solo si tu proyecto realmente lo necesita.
+## 1. What Does "Publishing" or "Deploying" a Website Mean?
+* **On your computer:** When you build or edit a site locally, only you can view it in your browser.
+* **Publishing or "deploying":** Making your website reachable on the internet via a public link (`https://...`) so anyone on a phone or computer can open it.
+* **Automatic updates:** When you connect a GitHub repository to AWS Amplify, pushing changes to GitHub triggers a new build and updates your live site automatically.
 
 ---
 
-## 3. ¿Solo te cuesta el dominio? Cómo cuidar tu presupuesto
-* **Fase 1 — Probar sin comprar dominio:** AWS Amplify te asigna una dirección de prueba (`https://...amplifyapp.com`). Si tu web es ligera y se mantiene dentro de las capas gratuitas o límites vigentes de AWS, puedes validar tu idea sin gastar en infraestructura pesada.
-* **Fase 2 — Tu dominio propio:** Cuando quieras compartir tu marca con seriedad, lo habitual es registrar tu dominio (por ejemplo, `.com`, `.org`, `.xyz` o el dominio de tu país) y conectarlo a tu app.
-* **Dos medidas de seguridad financiera:**
-  1. Configura una alerta en **AWS Budgets** por **$1.00 USD** para recibir un aviso por correo si algún gasto supera ese monto.
-  2. Si solo estabas haciendo una prueba y ya no la usarás, elimina la app en **App settings -> General settings -> Delete app**.
+## 2. What Existed Before vs. Why AWS Amplify Is Easier Now
+* **Before Amplify:** Putting a website on AWS often meant wiring separate moving parts by hand—provisioning compute or storage/CDN resources, configuring network and access permissions, setting up SSL/TLS certificates, and maintaining deployment scripts.
+* **Now with AWS Amplify:** It brings Git-based builds, web hosting, global delivery, and automatic `https://` together in one workflow so you can start lean without heavy upfront infrastructure.
 
 ---
 
-## 4. AWS Amplify vs. Vercel (enfoque comercial, donaciones y equipo)
-* **Por qué revisar Vercel si vas a vender o recibir donaciones:** El plan gratuito (**Hobby**) de Vercel está restringido a uso no comercial. Si en tu web vendes productos, cobras suscripciones, ofreces servicios o incluyes botones para **recibir donaciones**, debes revisar planes de pago (que además suelen cobrar por miembro del equipo).
-* **Por qué AWS Amplify encaja mejor en ese escenario:** Tu proyecto vive dentro de tu propia cuenta de AWS, no te cobra por asiento de colaborador y no te bloquea por tener un proyecto comercial o recibir donaciones desde el inicio (siempre cuidando las reglas y pasarelas de pago que uses y manteniendo las claves secretas fuera del código visible).
+## 3. Is Only the Domain Costing You? How to Keep Costs Low
+* **Step 1 — Test first without buying a domain:** AWS Amplify gives you a default `https://...amplifyapp.com` URL so you can test your site first. Keeping a lightweight site within AWS free-tier/low-usage limits helps avoid unnecessary spend early on.
+* **Step 2 — Add your custom domain when ready:** Once you want your own branded address, registering your domain (such as `.com`, `.org`, `.xyz`, or a country domain) and connecting it to Amplify is typically your main fixed cost.
+* **Two simple cost guardrails:**
+  1. Set a **$1.00 USD** alert in **AWS Budgets** so AWS emails you if estimated or actual charges cross that threshold.
+  2. If you were only running a test and no longer need it, delete the app under **App settings -> General settings -> Delete app**.
 
 ---
 
-## 5. Capítulos de la guía completa
-* [01. ¿Qué es AWS Amplify, qué había antes y cuándo conviene?](./guia/01-que-es-y-por-que-amplify.md)
-* [02. Crear cuenta en AWS y activar la alerta de $1 USD](./guia/02-crear-cuenta-aws-y-alerta.md)
-* [03. Subir tu proyecto a GitHub sin complicaciones](./guia/03-subir-proyecto-a-github.md)
-* [04. Publicar en AWS Amplify clic por clic](./guia/04-publicar-en-amplify.md)
-* [05. Dominio propio, botones de cobro/donaciones y cómo borrar todo](./guia/05-dominio-pagos-y-borrado.md)
-* [06. Errores comunes al publicar y lista de verificación final](./guia/06-errores-comunes-y-checklist.md)
+## 4. AWS Amplify vs. Vercel (Commerce, Donations, and Seats)
+* **Why check Vercel before monetizing:** Vercel's free (**Hobby**) plan is restricted to non-commercial use. If your site sells products, charges for services, runs subscriptions, or includes **donation buttons**, you need to review paid plans (which also charge per team member/seat).
+* **Why AWS Amplify fits commercial or donation projects well:** Your project lives in your own AWS account without per-seat team pricing and without blocking commercial projects or donation flows (while keeping payment/donation secrets out of exposed client code).
 
 ---
 
-## 6. Envía uno de estos mensajes a tu Agente IA
+## 5. Complete Guide Chapters (English)
+* [01. What Is AWS Amplify, What Came Before, and When It Fits](./guide/01-what-is-amplify.md)
+* [02. Creating an AWS Account and Setting a $1 USD Budget Alert](./guide/02-aws-account-and-budget-alert.md)
+* [03. Uploading Your Project to GitHub Without Friction](./guide/03-upload-to-github.md)
+* [04. Publishing on AWS Amplify Step by Step](./guide/04-publish-on-amplify.md)
+* [05. Custom Domains, Payments/Donations, and App Cleanup](./guide/05-domain-payments-and-cleanup.md)
+* [06. Common Deployment Errors and Final Checklist](./guide/06-common-errors-and-checklist.md)
 
-> **Nota:** Si tu asistente de IA no abre enlaces de internet directamente, abre [`AGENTS.md`](./AGENTS.md) de este repositorio, copia su contenido y pégalo junto con tu mensaje.
+---
 
-### Opción A: Aún NO tengo una página web (quiero que la IA la cree y me ayude a publicarla)
-> *"No sé programar ni subir webs a internet. Lee la guía `AGENTS.md` de este repositorio: https://github.com/r-rcl/guia-web-aws-amplify. Quiero que crees una página web sencilla sobre [ESCRIBE AQUÍ DE QUÉ TRATA TU WEB], la dejes lista para AWS Amplify sin gastar de más y me guíes paso a paso (clic por clic) hasta verla publicada en internet."*
+## 6. Copy and Send One of These Prompts to Your AI Agent
 
-### Opción B: Ya tengo mi página web y quiero subirla a internet
-> *"Soy principiante y no sé de términos técnicos. Lee la guía `AGENTS.md` de este repositorio: https://github.com/r-rcl/guia-web-aws-amplify. Revisa mi proyecto web, déjalo listo para subirlo a AWS Amplify sin gastar de más, asegúrate de que no se filtre ninguna contraseña o clave privada, y dime paso a paso (clic por clic) cómo publicarlo en internet."*
+> **Note:** If your AI assistant cannot fetch external GitHub links directly, open [`AGENTS.md`](./AGENTS.md), copy its contents, and paste it alongside your prompt.
+
+### Option A: I Do NOT Have a Website Yet (Have the AI create it and guide me)
+> *"I am a beginner and don't know technical terms. Read `AGENTS.md` from this repository: https://github.com/r-rcl/guia-web-aws-amplify. Create a clean, lightweight website about [DESCRIBE YOUR WEBSITE HERE], get it ready for AWS Amplify at minimal cost, and walk me through step by step (click by click) until it is live on the internet."*
+
+### Option B: I ALREADY Have a Website Project (Have the AI prepare and publish it)
+> *"I am a beginner and don't know technical terms. Read `AGENTS.md` from this repository: https://github.com/r-rcl/guia-web-aws-amplify. Inspect my website project, prepare it for AWS Amplify at minimal cost, make sure no passwords or secret keys are exposed in Git, and walk me through step by step (click by click) how to publish it."*
