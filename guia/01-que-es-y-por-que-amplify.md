@@ -1,6 +1,11 @@
-# 1. ¿Qué es y por qué AWS Amplify?
+# 1. ¿Qué es AWS Amplify, qué había antes y cuándo conviene?
 
-Antes de AWS Amplify, publicar una web en Amazon implicaba configurar piezas separadas (servidores, almacenamiento, red, certificados de seguridad y scripts de despliegue). Hoy **AWS Amplify** unifica el proceso conectándose directamente a tu código en GitHub para que publicar o actualizar tu web sea mucho más sencillo.
+## Qué había antes
+Antiguamente, poner un sitio en AWS exigía coordinar varias piezas a mano: máquinas virtuales o buckets, reglas de red y acceso, certificados de seguridad y flujos de actualización. Para alguien sin experiencia técnica, el proceso era lento y propenso a errores.
 
-* **Sin pagar de más al empezar:** Puedes probar tu web con el enlace automático de Amplify y mantener el proyecto ligero; en muchos casos, para arrancar, lo principal que te costará es **tu dominio** (el nombre de tu web, como `minegocio.com`).
-* **Mejor para proyectos comerciales o donaciones que Vercel:** El plan gratuito de Vercel no permite uso comercial; si quieres vender, ofrecer servicios o recibir donaciones, en Vercel pasas a planes de pago por asiento, mientras que en AWS Amplify trabajas en tu propia cuenta sin cobro por miembro.
+## Qué hace AWS Amplify hoy
+Amplify conecta tu código en GitHub con un proceso automatizado que construye tu web, la publica y le asigna `https://` sin que tengas que administrar servidores.
+
+## Cuándo conviene (y cuándo evaluar otras opciones)
+* **Conviene:** Cuando quieres lanzar una web moderna, portafolio, landing page, tienda/proyecto con cobros o donaciones, o app web conectada a GitHub sin pagar servidores caros de entrada ni cobros por miembro de equipo.
+* **Evalúa otras opciones si:** Necesitas un servidor Linux dedicado con control total del sistema operativo, un VPS de precio fijo mensual o una arquitectura muy específica fuera de AWS.
