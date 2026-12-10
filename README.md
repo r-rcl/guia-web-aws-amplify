@@ -33,8 +33,10 @@ Mucha gente empieza en Vercel, pero tiene una restricción importante si quieres
 
 ## Elige tu situación y copia el mensaje para tu Agente IA
 
+> **Nota:** Si tu asistente de IA no puede abrir enlaces de internet directamente, simplemente abre el archivo [`AGENTS.md`](./AGENTS.md) de este repositorio, copia todo su texto y pégalo junto con el mensaje.
+
 ### Opción A: Aún NO tengo una página web (quiero que la IA la cree y me ayude a publicarla)
-Abre tu agente IA y envíale este mensaje:
+Abre tu agente IA y envíale este mensaje (cambiando lo que está entre corchetes, por ejemplo: *"una página para presentar mi tienda y recibir pedidos por WhatsApp"* o *"una página para recibir donaciones para mi proyecto"*):
 
 > *"No sé programar ni subir webs a internet. Lee la guía `AGENTS.md` de este repositorio: https://github.com/r-rcl/guia-web-aws-amplify. Quiero que crees una página web sencilla sobre [ESCRIBE AQUÍ DE QUÉ TRATA TU WEB], la dejes lista para AWS Amplify sin gastar de más y me guíes paso a paso (clic por clic) hasta verla publicada en internet."*
 

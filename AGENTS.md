@@ -25,5 +25,5 @@ El usuario es un **principiante (amateur)** que no domina términos técnicos co
 
 ## Entrega final (obligatoria en ambos casos)
 1. Resume en 3 líneas qué hiciste en sus archivos.
-2. Dale los comandos exactos para subir su proyecto a GitHub (`git init`, `git add .`, `git commit`, `git push`).
+2. Dale los comandos exactos para subir su proyecto a GitHub (`git init`, `git add .`, `git commit`, `git push`), indicándole que al crear el repositorio en GitHub debe dejarlo **vacío** (sin marcar *Add a README*, *.gitignore* ni *license*) para evitar conflictos al hacer `push`.
 3. Indícale los clics exactos en **AWS Amplify -> Create new app -> GitHub -> Save and deploy** hasta obtener su enlace `https://...amplifyapp.com`.
